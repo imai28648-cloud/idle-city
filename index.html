@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#14182b" />
+    <title>放置街づくり</title>
+    <script type="module" crossorigin src="./assets/index-BTHD-l3H.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ClMvyO55.css">
+  </head>
+  <body>
+    <header class="hud">
+      <div class="mayor">🏛️ 市長</div>
+      <div class="coin-box">
+        <span class="coin">🪙</span>
+        <span id="money"></span>
+      </div>
+      <div class="income-chip">⏱ +<span id="income"></span>/分</div>
+    </header>
+
+    <div id="notice" class="toast" hidden></div>
+
+    <main>
+      <section id="tab-city" class="tab active">
+        <div class="city-left">
+        <div class="city-banner">
+          <div class="city-top">
+            <div>
+              <div class="city-name" id="rank-name"></div>
+              <div class="city-sub" id="rank-sub"></div>
+            </div>
+            <div class="rank-stars" id="rank-stars"></div>
+          </div>
+          <div class="stats">
+            <div class="stat"><span class="s-label">👥 人口</span><span><b id="pop"></b><small>/<span id="cap"></span></small> <span id="trend"></span></span></div>
+            <div class="stat"><span class="s-label">😊 満足度</span><b id="sat"></b></div>
+            <div class="stat"><span class="s-label">👷 稼働率</span><b id="staff"></b></div>
+            <div class="stat"><span class="s-label">🛋️ 失業者</span><b id="unemp"></b></div>
+          </div>
+          <div id="next-rank" class="next-rank">
+            <div class="nr-title">次のランク <b id="nr-name"></b></div>
+            <div class="nr-row"><span>👥</span><div class="bar"><div id="nr-pop-bar"></div></div><span id="nr-pop"></span></div>
+            <div class="nr-row"><span>🪙</span><div class="bar"><div id="nr-money-bar"></div></div><span id="nr-money"></span></div>
+            <button id="rankup" class="rankup" hidden>⭐ ランクアップ！</button>
+          </div>
+        </div>
+        <div id="map" class="map"></div>
+        <div id="sheet" class="facility sheet" hidden>
+          <div class="icon"></div>
+          <div class="f-body">
+            <div class="f-title"><span class="s-name"></span><span class="lv"></span></div>
+            <div class="f-info"></div>
+          </div>
+          <button class="buy"></button>
+          <button class="close" aria-label="閉じる">×</button>
+        </div>
+        </div>
+        <div class="city-right">
+        <h3 class="sec">🏭 産業</h3>
+        <div id="facilities"></div>
+        <h3 class="sec">🏠 住宅 <small>人を呼んで施設を動かす</small></h3>
+        <div id="houses"></div>
+        <h3 class="sec">🌳 公共施設 <small>満足度アップ</small></h3>
+        <div id="publics"></div>
+        </div>
+      </section>
+
+      <section id="tab-casino" class="tab">
+        <button id="cruise" class="cruise" hidden></button>
+        <div class="seg">
+          <button class="seg-btn active" data-casino="baccarat">🃏 バカラ</button>
+          <button class="seg-btn" data-casino="roulette">🎡 ルーレット</button>
+          <button class="seg-btn" data-casino="holdem">♠️ ホールデム</button>
+        </div>
+
+        <div id="casino-baccarat" class="casino active">
+          <div class="casino-sign">🎰 隣町のカジノバー</div>
+          <div class="table">
+            <div class="hand">
+              <div class="hand-label">PLAYER <span id="p-total" class="total"></span></div>
+              <div id="p-cards" class="cards"></div>
+            </div>
+            <div class="hand">
+              <div class="hand-label">BANKER <span id="b-total" class="total"></span></div>
+              <div id="b-cards" class="cards"></div>
+            </div>
+            <div id="result" class="result">賭け先を選んでね</div>
+          </div>
+
+          <div class="bet-panel" data-game="baccarat">
+            <div class="bet-head">
+              <span>賭け金</span>
+              <span class="limit">上限 🪙<span class="limit-val"></span></span>
+            </div>
+            <div class="bet-amount">🪙 <input class="bet-input" type="number" inputmode="numeric" min="1" step="1" value="10" /></div>
+            <div class="chips">
+              <button class="chip" data-frac="0.1">10%</button>
+              <button class="chip" data-frac="0.25">25%</button>
+              <button class="chip" data-frac="0.5">50%</button>
+              <button class="chip" data-frac="1">MAX</button>
+            </div>
+            <div class="sides">
+              <button class="side side-player" data-side="player">プレイヤー<small>×2</small></button>
+              <button class="side side-tie" data-side="tie">タイ<small>×9</small></button>
+              <button class="side side-banker" data-side="banker">バンカー<small>×1.95</small></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="casino-roulette" class="casino">
+          <div class="casino-lock" data-lock="roulette"></div>
+          <div class="casino-sign">🎡 地方カジノ</div>
+          <div class="r-top">
+            <div class="wheel-wrap">
+              <div class="pointer"></div>
+              <div id="wheel" class="wheel"></div>
+              <div id="wheel-center" class="wheel-center">?</div>
+            </div>
+            <div class="r-side">
+              <div id="r-result" class="r-result">賭けてスピン</div>
+              <div class="r-hist-label">これまでの結果</div>
+              <div id="r-hist" class="r-hist"></div>
+            </div>
+          </div>
+          <div id="r-board" class="r-board"></div>
+          <div class="r-dock">
+            <div class="r-dock-head">
+              <span>賭け 🪙<b id="r-total">0</b></span>
+              <span class="limit">上限 🪙<span id="r-limit"></span></span>
+            </div>
+            <div id="r-chips" class="r-chips"></div>
+            <div class="r-actions">
+              <button id="r-undo" class="r-btn">↶<small>取り消し</small></button>
+              <button id="r-double" class="r-btn">×2<small>ダブル</small></button>
+              <button id="r-clear" class="r-btn">✕<small>クリア</small></button>
+              <button id="spin" class="spin">スピン</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="casino-holdem" class="casino">
+          <div class="casino-lock" data-lock="holdem"></div>
+          <div class="casino-sign">♠️ 大型カジノリゾート</div>
+          <div id="table-list"></div>
+          <div id="pk" hidden>
+            <div class="pk-info"><span id="pk-name"></span><span id="pk-blinds"></span></div>
+            <div class="pk-table" id="pk-table">
+              <div class="pk-center">
+                <div id="pk-board" class="pk-board"></div>
+                <div class="pk-pot">ポット <b id="pk-pot"></b></div>
+                <div id="pk-msg" class="pk-msg"></div>
+              </div>
+            </div>
+            <div class="pk-me">
+              <div id="pk-mycards" class="cards"></div>
+              <div>
+                <div id="pk-myhand" class="pk-myhand"></div>
+                <div class="pk-mystack">チップ <b id="pk-mystack"></b></div>
+              </div>
+            </div>
+            <div id="pk-actions" class="pk-actions">
+              <div class="pk-raise">
+                <input id="pk-slider" type="range" />
+                <div class="pk-presets">
+                  <button data-pre="min">最小</button><button data-pre="half">½ポット</button><button data-pre="pot">ポット</button><button data-pre="all">オールイン</button>
+                </div>
+              </div>
+              <div class="sides">
+                <button id="pk-fold" class="side side-gray">フォールド</button>
+                <button id="pk-call" class="side side-player"></button>
+                <button id="pk-raise" class="side side-banker"></button>
+              </div>
+            </div>
+            <div id="pk-between" class="sides pk-between">
+              <button id="pk-leave" class="side side-gray">席を立つ<small>チップを換金</small></button>
+              <button id="pk-next" class="side side-tie">次のハンド</button>
+            </div>
+            <div id="pk-log" class="hd-log"></div>
+          </div>
+        </div>
+      </section>
+      <section id="tab-gacha" class="tab">
+        <div class="casino-lock" id="gacha-lock"></div>
+        <div class="gacha-hero">
+          <div class="gh-title">📜 設計図ガチャ</div>
+          <div class="gh-sub">お金を設計図にかえて、施設をパワーアップ</div>
+          <div class="gh-shards">🧩 かけら <b id="shards"></b></div>
+        </div>
+        <div class="gacha-btns">
+          <button id="pull1" class="spin"></button>
+          <button id="pull10" class="spin"></button>
+        </div>
+        <div class="rates">かけら 80%　R 15%　SR 4%　SSR 1%<br />持っている設計図が出たら、かけらに変わる</div>
+        <div id="pull-result" class="pull-result"></div>
+        <h3 class="sec">📘 設計図 <small>かけらで交換もできる</small></h3>
+        <div id="bp-list"></div>
+      </section>
+    </main>
+
+    <nav class="tabbar">
+      <button class="tab-btn active" data-tab="city">🏙️<span>街</span></button>
+      <button class="tab-btn" data-tab="gacha">📜<span>ガチャ</span></button>
+      <button class="tab-btn" data-tab="casino">🎰<span>カジノ</span></button>
+    </nav>
+
+  </body>
+</html>
